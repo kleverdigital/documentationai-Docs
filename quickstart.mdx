@@ -1,0 +1,142 @@
+---
+title: Quickstart Guide
+description: Set up your Klever Digital account and create your first documentation space in minutes. Follow these steps to begin organizing your projects efficiently.
+---
+
+## Prerequisites
+
+<Callout kind="info" title="Before You Begin">
+Ensure you have:
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Project files ready (Markdown, images, or PDFs up to 50MB each)
+</Callout>
+
+Klever Digital streamlines project documentation. Complete these steps to launch your first space.
+
+## Create Your Account and First Space
+
+Follow this guided process to sign up, log in, and set up your documentation workspace.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://kleverdigital.com` and click **Sign Up**.
+
+    Fill in your details:
+
+    | Field       | Example                  |
+    |-------------|--------------------------|
+    | Email       | user@example.com        |
+    | Password    | (8+ characters, secure) |
+    | Team Name   | My Project Docs         |
+
+    Verify your email to activate the account.
+  </Step>
+
+  <Step title="Log In and Create Space" icon="log-in">
+    Log in at `https://kleverdigital.com/login`.
+
+    Click **New Documentation Space** and enter:
+    - Space Name: `Project Alpha Docs`
+    - Description: `Central hub for all project notes`
+
+    Select a template (e.g., "Software Project") and click **Create**.
+  </Step>
+
+  <Step title="Upload Initial Files" icon="upload">
+    In your new space, use the **Upload** panel.
+
+    <Tabs>
+      <Tab title="Drag & Drop" icon="mouse-pointer">
+        Drag files from your desktop into the upload zone.
+        
+        Supported formats: `.md`, `.png`, `.pdf`, `.docx`.
+      </Tab>
+      
+      <Tab title="Browse Files" icon="folder">
+        Click **Browse** and select local files.
+        
+````bash
+# Example file structure to upload
+docs/
+├── README.md
+├── api-reference.md
+└── images/
+    └── diagram.png
+````
+        
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Customize Workspace" icon="settings">
+    Access **Workspace Settings** from the sidebar.
+
+    - Set brand color to `#FF4A17`
+    - Add navigation links: `/introduction`, `/quickstart`
+    - Enable features like search and version history
+
+    Save changes. Your space is now live!
+  </Step>
+</Steps>
+
+## Add Your First Documentation Page
+
+Create a `README.md` file directly in Klever Digital.
+
+<CodeGroup tabs="Markdown,HTML">
+```markdown
+# Project Alpha
+
+Welcome to your Klever Digital space.
+
+## Features
+- Real-time collaboration
+- Version control
+- Export to PDF
+
+[Learn more](/introduction)
+```
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Project Alpha</title>
+</head>
+<body>
+  <h1>Project Alpha</h1>
+  <p>Welcome to your Klever Digital space.</p>
+</body>
+</html>
+```
+</CodeGroup>
+
+Preview and publish instantly.
+
+<Callout kind="success">
+Your documentation space is ready! Share the public URL with your team.
+</Callout>
+
+## Next Steps
+
+Explore advanced features to enhance your workflow.
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with teams and roles.
+  </Card>
+  
+  <Card title="Customization" icon="palette" href="#customize">
+    Deep dive into themes and layouts.
+  </Card>
+  
+  <Card title="Collaboration" icon="users" href="/introduction#features">
+    Invite team members and manage permissions.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+- **Upload fails**: Check file size (`<50MB`) and format.
+- **Login issues**: Reset password via email link.
+- **Space not visible**: Refresh browser or check permissions.
+</Expandable>

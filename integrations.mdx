@@ -1,0 +1,167 @@
+---
+title: Integrations and Extensions
+description: Connect Klever Digital with your favorite tools and services to enhance your documentation workflow. Learn about supported integrations and setup instructions.
+---
+
+## Overview
+
+Klever Digital supports seamless integrations with popular third-party services, webhooks for automation, and a robust API for custom solutions. You can connect tools like GitHub for version control sync, Slack for notifications, and more. Export your documentation in various formats or import content from external sources to streamline your workflow.
+
+<Callout kind="info">
+Review the integration requirements and obtain necessary credentials like API keys before starting.
+</Callout>
+
+## Supported Integrations
+
+Discover key integrations that extend Klever Digital's capabilities.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync repositories with your documentation space. Automatically update docs on code pushes.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Receive real-time notifications for updates, comments, and approvals in your channels.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com">
+    Build no-code automations connecting Klever Digital to 5000+ apps.
+  </Card>
+</Columns>
+
+## Webhook Configuration
+
+Set up webhooks to trigger actions on events like document updates or page publishes.
+
+### Prerequisites
+- Access to your Klever Digital workspace admin settings.
+- A public HTTPS endpoint to receive payloads (e.g., `https://your-webhook-url.com/klever`).
+
+<Steps>
+  <Step title="Navigate to Integrations" icon="settings">
+    Go to Workspace Settings > Integrations > Webhooks.
+  </Step>
+  <Step title="Add New Webhook" icon="plus">
+    Click "Create Webhook" and enter your endpoint URL.
+  </Step>
+  <Step title="Configure Events" icon="zap">
+    Select events like `document.updated` or `page.published`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload and verify receipt.
+  </Step>
+</Steps>
+
+### Sample Webhook Payload
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+  // Example incoming payload
+  {
+    "event": "document.updated",
+    "workspaceId": "ws_123abc",
+    "documentId": "doc_456def",
+    "timestamp": 1699123456,
+    "user": {
+      "id": "user_789ghi",
+      "email": "user@example.com"
+    }
+  }
+  ````
+  ````python
+  # Example incoming payload
+  payload = {
+      "event": "document.updated",
+      "workspaceId": "ws_123abc",
+      "documentId": "doc_456def",
+      "timestamp": 1699123456,
+      "user": {
+          "id": "user_789ghi",
+          "email": "user@example.com"
+      }
+  }
+  ````
+</CodeGroup>
+
+<ParamField path="event" param-type="string" required="true">
+  The event type that triggered the webhook, e.g., `document.updated`.
+</ParamField>
+
+<ParamField header="X-Klever-Signature" param-type="string" required="false">
+  HMAC signature for payload verification using your webhook secret.
+</ParamField>
+
+## API Access for Custom Integrations
+
+Use the Klever Digital API at `https://api.example.com/v1` for programmatic access. Authenticate with `Authorization: Bearer YOUR_API_KEY`.
+
+<Tabs>
+  <Tab title="Create Document" icon="plus">
+    ````bash
+    curl -X POST https://api.example.com/v1/documents \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "title": "New Doc",
+        "content": "Initial content here."
+      }'
+    ````
+  </Tab>
+  <Tab title="List Workspaces" icon="database">
+    ````bash
+    curl -X GET https://api.example.com/v1/workspaces \
+      -H "Authorization: Bearer YOUR_API_KEY"
+    ````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+Store your API key securely and rotate it regularly. Use environment variables like `{API_KEY}` in your applications.
+</Callout>
+
+## Export and Import Options
+
+Export documentation for backups or migration, and import from Markdown files or other platforms.
+
+<Expandable title="Export Formats" default-open="true">
+Supported formats include Markdown, PDF, and HTML ZIP archives.
+
+```bash
+# Example export via CLI (if available)
+klever export --workspace ws_123 --format md --output ./docs/
+```
+</Expandable>
+
+<Expandable title="Import Process">
+1. Prepare your files in a ZIP with Markdown structure.
+2. Use the API endpoint `POST /v1/import` or UI upload.
+
+<CodeGroup tabs="cURL,Node.js">
+  ````bash
+  curl -X POST https://api.example.com/v1/import \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -F "file=@docs.zip"
+  ````
+  ````javascript
+  const fs = require('fs');
+  const FormData = require('form-data');
+  const { Axios } = require('axios');
+
+  const form = new FormData();
+  form.append('file', fs.createReadStream('docs.zip'));
+
+  axios.post('https://api.example.com/v1/import', form, {
+    headers: {
+      ...form.getHeaders(),
+      Authorization: 'Bearer YOUR_API_KEY'
+    }
+  });
+  ````
+</CodeGroup>
+</Expandable>
+
+## Best Practices
+
+- Test integrations in a staging workspace first.
+- Monitor webhook deliveries via the integrations dashboard.
+- Use webhooks for real-time updates rather than polling the API.
+
+For advanced setups, refer to the [API Reference](/api-reference) or contact support.

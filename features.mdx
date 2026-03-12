@@ -1,0 +1,128 @@
+---
+title: Core Features
+description: Explore the essential features of Klever Digital that enable effective documentation management. Understand how each feature supports collaboration and organization.
+---
+
+## Overview
+
+Klever Digital provides a comprehensive set of tools for managing your project documentation. You can create, edit, track changes, collaborate with teams, and organize content efficiently. These features streamline your workflow, ensuring your docs stay up-to-date and accessible.
+
+<Callout kind="tip">
+Start by creating your first document to experience these features in action.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities through these feature cards:
+
+<Columns cols={2}>
+  <Card title="Document Creation & Editing" icon="edit-3" href="#document-creation">
+    Rich text editor with markdown support, templates, and real-time previews.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes, revert to previous versions, and maintain history.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share docs, add comments, and enable real-time co-editing.
+  </Card>
+  <Card title="Search & Organization" icon="search" href="#search-organization">
+    Powerful search, tags, folders, and categorization tools.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Create new documents quickly using built-in templates or from scratch. The WYSIWYG editor supports markdown, embeds, and media.
+
+<Steps>
+  <Step title="Create Document" icon="plus">
+    Navigate to your workspace and click `New Document`.
+
+    ```bash
+    # Example API call to create a doc
+    curl -X POST https://api.example.com/v1/documents \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"title": "My Project Guide", "content": "# Welcome"}'
+    ```
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the editor toolbar for formatting. Preview changes live.
+  </Step>
+  <Step title="Save & Publish" icon="save">
+    Auto-saves every 30 seconds. Click `Publish` to share.
+  </Step>
+</Steps>
+
+## Version Control and History Tracking
+
+Every edit creates a new version. View diffs, restore old versions, or compare changes.
+
+```mermaid
+graph TD
+    A[New Edit] --> B[Auto-Save Version]
+    B --> C[View History]
+    C --> D[Compare/Revert]
+    D --> E[Current Doc]
+```
+
+<Expandable title="Advanced Version Options" default-open="false">
+  Use the API to fetch history:
+
+  <CodeGroup tabs="JavaScript,cURL">
+    ```javascript
+    const response = await fetch('https://api.example.com/v1/documents/{docId}/versions', {
+      headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+    });
+    const versions = await response.json();
+    ```
+    ```bash
+    curl https://api.example.com/v1/documents/{docId}/versions \
+      -H "Authorization: Bearer YOUR_API_KEY"
+    ```
+  </CodeGroup>
+</Expandable>
+
+## Collaboration and Sharing Options
+
+Invite team members, set permissions, and collaborate in real-time.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Share via link or email. Set roles: viewer, editor, admin.
+  </Tab>
+  <Tab title="Comments" icon="message-circle">
+    Add inline comments for feedback.
+
+    <Callout kind="info">
+      @mention users with `{@username}` to notify them.
+    </Callout>
+  </Tab>
+  <Tab title="Real-time Editing" icon="activity">
+    Multiple users edit simultaneously with cursor indicators.
+  </Tab>
+</Tabs>
+
+<ParamField path="docId" param-type="string" required="true">
+  Document identifier for sharing endpoints.
+</ParamField>
+
+<ParamField query="role" param-type="string" required="false">
+  User role: `viewer`, `editor`, or `admin`.
+</ParamField>
+
+## Search and Organization Capabilities
+
+Organize docs with folders, tags, and advanced search.
+
+| Feature | Description | Example Use |
+|---------|-------------|-------------|
+| Full-Text Search | Searches titles, content, tags | `project roadmap` |
+| Folders | Nested organization | `/projects/klever/roadmap.md` |
+| Tags | Categorize docs | `#feature #urgent` |
+| Filters | By date, author, type | Filter by `last edited >1 week` |
+
+<Callout kind="success" title="Pro Tip">
+Combine tags and folders for scalable organization as your docs grow.
+</Callout>
+
+These features work together to make Klever Digital your go-to documentation platform. Explore the [quickstart](/quickstart) for hands-on setup.

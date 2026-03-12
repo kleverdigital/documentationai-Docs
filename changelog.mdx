@@ -1,0 +1,120 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Klever Digital. Review recent releases and their impact on your documentation management experience.
+---
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added real-time collaboration for documentation pages, allowing multiple users to edit simultaneously.
+- Introduced version history with diff viewer to compare changes easily.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching and full-text indexing.
+- Optimized page load times by `>30%` through improved caching.
+
+## Bug Fixes
+
+- Fixed issue where embedded images failed to load in preview mode.
+- Resolved export to PDF errors for pages with complex tables.
+</Update>
+
+<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Launched new block-based editor with drag-and-drop components.
+- Integrated AI-powered content suggestions for faster documentation creation.
+
+## Breaking Changes
+
+- Updated API endpoints from `/v1/docs` to `/v2/docs`. Update your integrations accordingly.
+
+## Bug Fixes
+
+- Corrected authentication token refresh logic.
+- Fixed sidebar navigation collapse on mobile devices.
+</Update>
+
+<Update label="2024-08-10" description="v1.5.0" tags={["bugfix", "improvement"]}>
+## Improvements
+
+- Added customizable themes and brand color support (e.g., `#FF4A17` for Klever Digital).
+- Improved accessibility with screen reader compatibility and keyboard navigation.
+
+## Bug Fixes
+
+- Patched security vulnerability in file upload handling.
+- Fixed markdown rendering for nested lists and code blocks.
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade your Klever Digital instance to the latest version.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Create a full backup of your documentation space.
+
+    ```
+    curl -X POST https://api.example.com/v2/backup \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"spaceId": "your-space-id"}'
+    ```
+  </Step>
+  <Step title="Run the Update" icon="download">
+    Use the CLI tool or dashboard to apply the update.
+
+    <CodeGroup tabs="CLI,Dashboard">
+    ````bash
+    npm update @kleverdigital/cli@latest
+    klever update --space your-space-id
+    ````
+    ````markdown
+    1. Navigate to **Settings > Updates**
+    2. Click **Check for Updates**
+    3. Select and apply **v2.1.0**
+    ````
+    </CodeGroup>
+  </Step>
+  <Step title="Verify Changes" icon="check-circle">
+    Test key features like collaboration and search.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Subscribe to our RSS feed at `/changelog/feed.xml` or join the community Discord for instant release notifications.
+</Callout>
+
+## Upcoming Features
+
+Stay ahead with these planned enhancements.
+
+<Columns cols={2}>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#analytics-preview">
+    Track page views, contributor activity, and engagement metrics.
+  </Card>
+  <Card title="GitHub Integration" icon="github" href="#github-preview">
+    Sync documentation directly with your repositories for seamless workflows.
+  </Card>
+  <Card title="Custom Domains" icon="globe" href="#domains-preview">
+    Host your docs on branded subdomains.
+  </Card>
+  <Card title="API Webhooks" icon="zap" href="#webhooks-preview">
+    Receive real-time notifications for doc changes.
+  </Card>
+</Columns>
+
+<Expandable title="Migration Guide for v2.0.0" default-open="false">
+If you encounter issues after upgrading from v1.x, update your API calls:
+
+````javascript
+// Old
+fetch('https://api.example.com/v1/docs');
+
+// New
+fetch('https://api.example.com/v2/docs');
+````
+</Expandable>
